@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analyzer</title>
+</head>
+<body>
+    <h2>Enter a sentence to analyze:</h2>
+    <form method="POST">
+        <input type="text" name="text" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if sentiment %}
+        <h3>Result:</h3>
+        <p><b>Text:</b> {{ sentiment.text }}</p>
+        <p><b>Label:</b> {{ sentiment.label }}</p>
+        <p><b>Confidence:</b> {{ sentiment.score }}</p>
+    {% endif %}
+</body>
+</html>
