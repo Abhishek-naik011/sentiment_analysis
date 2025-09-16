@@ -1,20 +1,122 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sentiment Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(-45deg, #6a11cb, #2575fc, #ff6a00, #ff0080);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #fff;
+            text-align: center;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 16px;
+            width: 450px;
+            box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s;
+        }
+
+        .container:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        input[type="submit"] {
+            background-color: #ff9800;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #e68900;
+        }
+
+        .result {
+            margin-top: 20px;
+            background: #111;
+            padding: 15px;
+            border-radius: 8px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .emoji {
+            font-size: 40px;
+            margin: 10px 0;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes bounce {
+            from {transform: translateY(0);}
+            to {transform: translateY(-8px);}
+        }
+    </style>
 </head>
 <body>
-    <h2>Enter a sentence to analyze:</h2>
-    <form method="POST">
-        <input type="text" name="text" required>
-        <button type="submit">Analyze</button>
-    </form>
+    <div class="container">
+        <h1>🔍 Sentiment Analyzer</h1>
+        <form method="POST">
+            <input type="text" name="text" placeholder="Type your sentence..." required>
+            <br>
+            <input type="submit" value="Analyze">
+        </form>
 
-    {% if sentiment %}
-        <h3>Result:</h3>
-        <p><b>Text:</b> {{ sentiment.text }}</p>
-        <p><b>Label:</b> {{ sentiment.label }}</p>
-        <p><b>Confidence:</b> {{ sentiment.score }}</p>
-    {% endif %}
+        {% if sentiment %}
+        <div class="result">
+            <div class="emoji">
+                {% if sentiment.label == "POSITIVE" %}
+                    😊
+                {% elif sentiment.label == "NEGATIVE" %}
+                    😡
+                {% else %}
+                    😐
+                {% endif %}
+            </div>
+            <h3>Result:</h3>
+            <p><strong>Text:</strong> {{ sentiment.text }}</p>
+            <p><strong>Label:</strong> {{ sentiment.label }}</p>
+            <p><strong>Confidence:</strong> {{ sentiment.score }}</p>
+        </div>
+        {% endif %}
+    </div>
 </body>
 </html>
